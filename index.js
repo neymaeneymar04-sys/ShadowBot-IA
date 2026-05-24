@@ -26,9 +26,9 @@ const client = new Client({
 // ===== CONFIG =====
 const TOKEN = process.env.DISCORD_TOKEN;
 const OPENAI_KEY = process.env.OPENAI_API_KEY;
-const VERIFY_ROLE_ID = "COLOQUE_ID_DO_CARGO";
-const WELCOME_CHANNEL_ID = "COLOQUE_ID_CANAL_BOAS_VINDAS";
-const TICKET_CATEGORY_ID = "COLOQUE_ID_CATEGORIA_TICKET";
+const VERIFY_ROLE_ID = "1507158580053283019";
+const WELCOME_CHANNEL_ID = "1507167526885392494";
+const TICKET_CATEGORY_ID = "1507353284002975775";
 
 const openai = new OpenAI({
   apiKey: OPENAI_KEY
@@ -65,9 +65,12 @@ client.once(Events.ClientReady, async () => {
   const rest = new REST({ version: '10' }).setToken(TOKEN);
 
   await rest.put(
-    Routes.applicationCommands(client.user.id),
-    { body: commands }
-  );
+  Routes.applicationGuildCommands(
+    client.user.id,
+    "1507139696122400951"
+  ),
+  { body: commands }
+);
 
   console.log("Slash commands registrados.");
 });
